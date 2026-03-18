@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id             Int      @id @default(autoincrement())
+  email          String   @unique
+  password       String
+  businessName   String
+  city           String
+  category       String
+  instagramToken String?
+  createdAt      DateTime @default(now())
+  posts          Post[]
+}
+
+model Post {
+  id            Int       @id @default(autoincrement())
+  userId        Int
+  user          User      @relation(fields: [userId], references: [id])
+  caption       String
+  imageUrl      String?
+  hashtags      String
+  status        String    @default("draft")
+  scheduledTime DateTime?
+  createdAt     DateTime  @default(now())
+  comments      Comment[]
+}
+
+model Comment {
+  id          Int      @id @default(autoincrement())
+  postId      Int
+  post        Post     @relation(fields: [postId], references: [id])
+  commentText String
+  aiReply     String?
+  createdAt   DateTime @default(now())
+}
